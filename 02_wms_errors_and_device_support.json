@@ -1,0 +1,130 @@
+[
+  {"id":"WMS-001","title":"Error WMS-LOC-104: Location not valid for item","content":"This error means the destination bin fails at least one storage rule. Verify that the scanned location belongs to the current warehouse and zone, is active, is not blocked, supports the item's temperature and hazard class, and has sufficient capacity. Confirm the item is eligible for fixed-bin or mixed-SKU storage.\n\nIf the task proposes an invalid bin, cancel neither the task nor the handling unit. Use Request Alternate Location. If no eligible bin is returned, park the pallet in PUTAWAY-EXCEPTION and notify the area lead. Master-data changes require Inventory Control approval; operators must not bypass the rule by scanning a different product or generic bin.","metadata":{"doc_type":"error_resolution","process":"putaway","error_code":"WMS-LOC-104","role":["putaway_operator"],"severity":"P2","system":"WMS","keywords":["invalid location","putaway","capacity","alternate bin"],"owner":"WMS Support","status":"active"}},
+  {"id":"WMS-002","title":"Error WMS-HU-208: Handling unit already assigned","content":"The scanned pallet or carton is already attached to another open task, shipment, or parent handling unit. Stop the transaction and review the handling-unit status and active-task screen. If another user owns the task, contact that user or the supervisor; do not cancel another user's task without confirmation.\n\nIf the previous task was physically completed but not confirmed, verify the product location and complete the original task. If the assignment is stale, a supervisor may release it using reason STALE_TASK after confirming no physical work is in progress. Duplicate labels follow procedure INV-005.","metadata":{"doc_type":"error_resolution","process":"warehouse_execution","error_code":"WMS-HU-208","role":["warehouse_operator","supervisor"],"severity":"P2","system":"WMS","keywords":["handling unit assigned","open task","stale task"],"owner":"WMS Support","status":"active"}},
+  {"id":"WMS-003","title":"Error WMS-QTY-311: Quantity exceeds available stock","content":"This error occurs when the requested move, pick, or adjustment exceeds eligible quantity. Check unit of measure, decimal placement, lot, stock status, existing allocations, and open tasks. Available stock excludes hold, damage, recall, and quantities reserved by another task.\n\nFor picking, record the physically found quantity and use Short Pick rather than forcing the requested value. For transfer, cancel only the excess request after supervisor review. A quantity adjustment requires a verified count and approval. Repeated errors for the same item should be investigated for pack-size or unit-of-measure master-data defects.","metadata":{"doc_type":"error_resolution","process":"picking_inventory","error_code":"WMS-QTY-311","role":["picker","inventory_controller"],"severity":"P2","system":"WMS","keywords":["quantity exceeds","short pick","available stock","UOM"],"owner":"WMS Support","status":"active"}},
+  {"id":"WMS-004","title":"Error WMS-LOT-417: Lot is blocked or expired","content":"The lot cannot be moved into usable stock or allocated to an order. Verify the lot, expiry date, and stock-status reason. Move the product only to the instructed quarantine or exception location. Operators cannot release the lot, change expiry, or substitute another lot outside the task.\n\nNotify Quality if the lot is unexpectedly blocked or if a customer order is at risk. If the system shows expired but the physical label differs, follow the lot-and-expiry mismatch procedure and keep the stock on DATA-HOLD.","metadata":{"doc_type":"error_resolution","process":"quality_status","error_code":"WMS-LOT-417","role":["warehouse_operator","quality"],"severity":"P1","system":"WMS_QMS","keywords":["blocked lot","expired lot","quarantine"],"owner":"Warehouse Quality","status":"active"}},
+  {"id":"WMS-005","title":"Error WMS-IF-503: ERP interface unavailable","content":"Continue only transactions covered by the site's approved offline procedure. Record each receipt, shipment, transfer, adjustment, user, time, material, lot, quantity, and handling unit in the outage log. Do not repeatedly resubmit transactions because this can create duplicates when connectivity returns.\n\nThe supervisor opens a P1 systems incident and informs shipping, receiving, inventory control, and customer service. After restoration, IT identifies the message boundary, replays validated transactions in sequence, and reconciles physical, WMS, and ERP balances before normal execution resumes.","metadata":{"doc_type":"outage_procedure","process":"systems_support","error_code":"WMS-IF-503","role":["supervisor","IT_support","inventory_controller"],"severity":"P1","system":"WMS_ERP","keywords":["interface unavailable","offline procedure","outage log","replay"],"owner":"Supply Chain Systems","status":"active"}},
+  {"id":"DEV-001","title":"Handheld scanner will not read a barcode","content":"Clean the scanner window, confirm the aiming beam works, and test a known-good barcode. Inspect the label for folds, glare, moisture, low contrast, or damage. Confirm the correct barcode type and application screen. Manually entering an identifier is allowed only where the SOP explicitly permits it and requires a second verification.\n\nIf one label fails, reprint it from the original WMS record; never create a new ID. If all labels fail, restart the application, reconnect Wi-Fi, and swap the device or battery. Log a device incident if the replacement works. Use a red equipment tag for damaged scanners.","metadata":{"doc_type":"device_guide","process":"device_support","error_code":null,"role":["warehouse_operator"],"severity":"P3","system":"RF_scanner","keywords":["scanner","barcode","label reprint","Wi-Fi"],"owner":"Warehouse IT","status":"active"}},
+  {
+    "id": "WMS-006",
+    "title": "Error WMS-BIN-126: Destination location is full",
+    "content": "The destination bin has insufficient available capacity for the handling unit or requested quantity. Verify the bin's maximum weight, volume, pallet positions, storage-unit type, and current occupancy. Check whether open putaway or replenishment tasks have already reserved the remaining capacity.\n\nDo not place inventory in the aisle, force-confirm the proposed bin, or scan a nearby location without system direction. Use Request Alternate Location. If no eligible location is returned, move the inventory to PUTAWAY-EXCEPTION and notify the area lead. Inventory Control must investigate inaccurate capacity or occupancy records before the bin is released.",
+    "metadata": {
+      "doc_type": "error_resolution",
+      "process": "putaway",
+      "error_code": "WMS-BIN-126",
+      "role": [
+        "putaway_operator",
+        "inventory_controller"
+      ],
+      "severity": "P2",
+      "system": "WMS",
+      "keywords": [
+        "bin full",
+        "capacity",
+        "putaway exception",
+        "alternate location"
+      ],
+      "owner": "WMS Support",
+      "status": "active"
+    }
+  },
+  {
+    "id": "WMS-007",
+    "title": "Error WMS-TASK-224: Warehouse task cannot be confirmed",
+    "content": "This error indicates that the task status, scanned source, destination, handling unit, or quantity does not match the expected confirmation. Review the task details and confirm that the physical inventory is at the displayed location. Check whether another user, device, or background process has already completed, cancelled, or changed the task.\n\nDo not repeat confirmation attempts if the inventory has physically moved, because duplicate movements may result. Keep the handling unit at the verified destination and notify the supervisor. If the task is stale, a supervisor may reset or complete it only after checking task history, user activity, and both affected locations.",
+    "metadata": {
+      "doc_type": "error_resolution",
+      "process": "warehouse_execution",
+      "error_code": "WMS-TASK-224",
+      "role": [
+        "warehouse_operator",
+        "supervisor"
+      ],
+      "severity": "P2",
+      "system": "WMS",
+      "keywords": [
+        "task confirmation",
+        "stale task",
+        "movement error",
+        "task status"
+      ],
+      "owner": "WMS Support",
+      "status": "active"
+    }
+  },
+  {
+    "id": "WMS-008",
+    "title": "Error WMS-RCV-332: Purchase order or inbound delivery not found",
+    "content": "The scanned purchase order, advance shipping notice, or inbound delivery is not available for receipt in the current warehouse. Confirm the document number, supplier, warehouse, expected delivery date, and document status. Check for leading zeros, incorrect barcode data, a cancelled document, an already completed receipt, or an interface delay from ERP.\n\nDo not create an unplanned receipt or receive the shipment against another document without approval. Place the shipment in RECEIVING-EXCEPTION and retain the carrier paperwork. Receiving supervision must contact Procurement or Supply Chain Systems to validate the inbound document. If the document exists in ERP but not WMS, open an interface incident and avoid duplicate transmission.",
+    "metadata": {
+      "doc_type": "error_resolution",
+      "process": "receiving",
+      "error_code": "WMS-RCV-332",
+      "role": [
+        "receiver",
+        "supervisor",
+        "IT_support"
+      ],
+      "severity": "P2",
+      "system": "WMS_ERP",
+      "keywords": [
+        "inbound delivery",
+        "purchase order",
+        "receipt error",
+        "interface delay"
+      ],
+      "owner": "Warehouse Inbound Operations",
+      "status": "active"
+    }
+  },
+  {
+    "id": "WMS-009",
+    "title": "Error WMS-SHP-426: Shipment cannot be closed",
+    "content": "The shipment has incomplete picks, unconfirmed loading tasks, missing handling units, unresolved short picks, or required shipping data that has not been recorded. Compare the shipment summary with the physical load and verify every handling unit, delivery, carrier, seal, route, and loading task.\n\nDo not force-close the shipment or allow the vehicle to depart while the physical load and WMS record differ. Resolve open tasks and remove cancelled or rejected handling units through the approved workflow. If all execution steps are complete but closure still fails, place the shipment on SYSTEM-HOLD and contact WMS Support. Record the trailer and seal details before escalation.",
+    "metadata": {
+      "doc_type": "error_resolution",
+      "process": "shipping",
+      "error_code": "WMS-SHP-426",
+      "role": [
+        "shipping_operator",
+        "supervisor",
+        "IT_support"
+      ],
+      "severity": "P1",
+      "system": "WMS_TMS",
+      "keywords": [
+        "shipment closure",
+        "open loading task",
+        "missing handling unit",
+        "system hold"
+      ],
+      "owner": "Warehouse Outbound Operations",
+      "status": "active"
+    }
+  },
+  {
+    "id": "DEV-002",
+    "title": "Handheld scanner is connected but WMS does not respond",
+    "content": "Confirm that the device shows an active Wi-Fi connection and that the correct warehouse application and environment are open. Test another WMS screen to determine whether the issue affects one transaction or the entire application. Check for an expired session, pending software update, weak signal, or a frozen background process.\n\nDo not continue scanning repeatedly because transactions may be queued and submitted later. Record the last successfully completed task, handling unit, location, and approximate time. Restart the WMS application and sign in again. If the issue remains, test a replacement device in the same area. Report multiple affected devices or locations immediately as a possible network or WMS outage.",
+    "metadata": {
+      "doc_type": "device_guide",
+      "process": "device_support",
+      "error_code": null,
+      "role": [
+        "warehouse_operator",
+        "supervisor"
+      ],
+      "severity": "P2",
+      "system": "RF_scanner_WMS",
+      "keywords": [
+        "scanner timeout",
+        "WMS not responding",
+        "Wi-Fi",
+        "queued transaction"
+      ],
+      "owner": "Warehouse IT",
+      "status": "active"
+    }
+  }
+]

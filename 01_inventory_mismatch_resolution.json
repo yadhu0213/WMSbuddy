@@ -1,0 +1,276 @@
+[
+  {
+    "id":"INV-001","title":"System quantity is higher than physical quantity","content":"Problem: The WMS shows more qty than is physically present in the bin.\n\nImmediate controls: Stop picking from the affected bin, mark the location as COUNT-PENDING, and check whether an active replenishment, pick, putaway, or cycle-count task is open. Do not post an adjustment before investigation.\n\nTroubleshooting: 1) Perform a blind recount using the item, lot, status, and unit of measure shown on the labels. 2) Search adjacent bins and the staging lane. 3) Review unconfirmed picks, short picks, abandoned tasks, unposted damage, and unit-of-measure conversions. 4) Compare handling-unit history with the last confirmed user and timestamp. 5) If the difference remains, request a second count by another associate.\n\nResolution: Post an approved negative adjustment using the most specific reason code only after both counts and transaction review. Escalate immediately if controlled, recalled, high-value, or customer-allocated inventory is involved.","metadata":{"doc_type":"troubleshooting_guide","process":"inventory_control","issue_type":"system_over_physical","role":["inventory_controller","warehouse_supervisor"],"severity":"P1","system":"WMS","keywords":["inventory mismatch","shortage","negative adjustment","blind count"],"owner":"Warehouse Inventory Control","status":"active","last_reviewed":"2026-07-01"}
+  },
+  {
+    "id":"INV-002","title":"Physical quantity exists but WMS shows zero","content":"Problem: Product is physically present, but available WMS quantity is zero.\n\nFirst confirm the material number, lot, expiry, stock status, owner, and unit of measure. A product in HOLD, BLOCKED, DAMAGED, RECALL, or QA status is not available even when it is physically present.\n\nCheck for an unconfirmed receipt, failed putaway, inventory stored under another handling unit, wrong warehouse or storage location, interface delay, and stock posted to a nearby bin. Do not create a new receipt if an earlier inbound transaction may still be pending.\n\nIf a valid receipt exists but the WMS interface failed, open an integration incident and retain the product in a controlled location. Inventory Control may perform an approved status or bin correction after confirming transaction history. Quality must authorize any release from quality-related status.","metadata":{"doc_type":"troubleshooting_guide","process":"inventory_control","issue_type":"physical_over_system","role":["receiver","inventory_controller"],"severity":"P1","system":"WMS_ERP","keywords":["zero stock","unposted receipt","blocked stock","interface"],"owner":"Warehouse Inventory Control","status":"active","last_reviewed":"2026-07-01"}
+  },
+  {
+    "id":"INV-003","title":"WMS and ERP inventory do not match","content":"The WMS is the operational source for bin and handling-unit inventory, while ERP is the financial and order-availability record. Compare records only after aligning warehouse, storage location, material, lot, stock status, unit of measure, and timestamp.\n\nReview the interface monitor for failed or queued goods receipts, goods issues, transfers, adjustments, and status changes. Calculate the difference by transaction type and find the last timestamp when both systems agreed. Do not force reconciliation by creating duplicate movements.\n\nIf the mismatch affects shipping or production, apply a temporary allocation hold and open a P1 integration incident. If it does not affect execution, complete reconciliation within one business day. After the interface is restored, replay only validated messages and confirm that WMS, ERP, and the physical count agree.","metadata":{"doc_type":"sop","process":"inventory_reconciliation","issue_type":"system_to_system","role":["inventory_controller","IT_support","finance"],"severity":"P1","system":"WMS_ERP","keywords":["reconciliation","ERP","WMS","interface message","duplicate movement"],"owner":"Supply Chain Systems","status":"active","last_reviewed":"2026-06-15"}
+  },
+  {
+    "id":"INV-004","title":"Lot or expiry date mismatch","content":"When the physical label, WMS, and ERP show different lot or expiry data, stop movement of the affected handling unit and place it in DATA-HOLD. Photograph or scan the manufacturer label and capture item, lot, expiry, handling unit, bin, receipt, and supplier.\n\nCheck whether the error came from supplier labeling, receipt entry, barcode parsing, relabeling, or a master-data shelf-life rule. Never change an expiry date based only on expected shelf life. Quality must verify source documentation such as the certificate of analysis or supplier record.\n\nAfter approval, correct the authoritative record, synchronize downstream systems, and reprint labels if required. Assess whether related handling units or shipped product are affected. Escalate as P0 if the discrepancy could result in expired, recalled, or untraceable product reaching a customer.","metadata":{"doc_type":"playbook","process":"inventory_control","issue_type":"lot_expiry_mismatch","role":["inventory_controller","quality","receiver"],"severity":"P0","system":"WMS_QMS_ERP","keywords":["lot mismatch","expiry mismatch","data hold","traceability"],"owner":"Warehouse Quality","status":"active","last_reviewed":"2026-07-20"}
+  },
+  {
+    "id":"INV-005","title":"Duplicate handling-unit or pallet label","content":"If two physical pallets display the same handling-unit ID, stop all tasks for both pallets and move them to a controlled investigation lane without merging product. Record each pallet's contents, lot, expiry, quantity, source bin, and task history.\n\nDetermine whether the label was reprinted incorrectly, reused after cancellation, or applied to the wrong pallet. Search WMS event history and printer logs. Do not invent a new handling unit until the product genealogy is verified.\n\nInventory Control assigns a unique handling unit after verification and updates parent-child relationships. Quality joins the investigation when lots, expiry dates, or traceability are uncertain. Review other labels printed in the same session to determine whether the problem is isolated.","metadata":{"doc_type":"troubleshooting_guide","process":"inventory_control","issue_type":"duplicate_handling_unit","role":["warehouse_operator","inventory_controller"],"severity":"P1","system":"WMS","keywords":["duplicate label","handling unit","pallet ID","printer log"],"owner":"Warehouse Inventory Control","status":"active","last_reviewed":"2026-05-30"}
+  },
+  {
+    "id": "INV-006",
+    "title": "Inventory is stored in the wrong bin",
+    "content": "Problem: Product is physically located in a bin different from the bin recorded in WMS.\n\nImmediate controls: Stop picking from both the physical and system-recorded bins, mark the affected inventory as LOCATION-CHECK, and confirm whether an open putaway, replenishment, transfer, or cycle-count task exists. Do not move the inventory until the handling unit and product identity are verified.\n\nTroubleshooting: Scan the handling unit, item, lot, expiry, stock status, and both bin labels. Review the last confirmed movement, user, device, and timestamp. Check for interrupted transfers, incorrect barcode scans, manual moves, and product placed in an adjacent or visually similar bin.\n\nResolution: Complete the open task when valid or perform an approved bin-to-bin correction. Recount both bins and confirm that the physical inventory and WMS records agree. Escalate if the product is controlled, recalled, temperature-sensitive, or customer-allocated.",
+    "metadata": {
+      "doc_type": "troubleshooting_guide",
+      "process": "inventory_control",
+      "issue_type": "wrong_bin",
+      "role": [
+        "warehouse_operator",
+        "inventory_controller"
+      ],
+      "severity": "P2",
+      "system": "WMS",
+      "keywords": [
+        "wrong bin",
+        "location mismatch",
+        "bin transfer",
+        "misplaced inventory"
+      ],
+      "owner": "Warehouse Inventory Control",
+      "status": "active",
+      "last_reviewed": "2026-07-15"
+    }
+  },
+  {
+    "id": "INV-007",
+    "title": "Inventory has an incorrect stock status",
+    "content": "Problem: Inventory is recorded under an incorrect status such as AVAILABLE, HOLD, BLOCKED, DAMAGED, RECALL, or QA.\n\nImmediately prevent allocation and movement when the correct status is uncertain. Verify the handling unit, item, lot, expiry, owner, bin, and current system status. Review the receipt, inspection, damage, recall, and status-change history to identify the source of the discrepancy.\n\nDo not release inventory from a quality-related status without documented Quality approval. If a system interface changed the status incorrectly, open an integration incident and retain the inventory in a controlled location.\n\nAfter authorization, post the approved status transfer using the appropriate reason code. Confirm that WMS, ERP, allocation systems, and physical labels reflect the corrected status. Review related inventory from the same receipt or lot for the same issue.",
+    "metadata": {
+      "doc_type": "sop",
+      "process": "inventory_control",
+      "issue_type": "incorrect_stock_status",
+      "role": [
+        "inventory_controller",
+        "quality",
+        "warehouse_supervisor"
+      ],
+      "severity": "P1",
+      "system": "WMS_ERP_QMS",
+      "keywords": [
+        "stock status",
+        "quality hold",
+        "blocked inventory",
+        "status transfer"
+      ],
+      "owner": "Warehouse Quality",
+      "status": "active",
+      "last_reviewed": "2026-07-18"
+    }
+  },
+  {
+    "id": "INV-008",
+    "title": "Open warehouse task prevents inventory movement",
+    "content": "Problem: Inventory cannot be picked, transferred, counted, or adjusted because WMS shows an active warehouse task.\n\nConfirm the handling unit, source bin, destination bin, task type, assigned user, and task creation time. Determine whether the task is actively being executed, waiting for confirmation, abandoned, or created by an automated process.\n\nDo not cancel a task while an operator may still be physically moving the inventory. Contact the assigned user or shift supervisor and verify the physical location of the product. Review device connectivity, task queues, exception messages, and partial confirmations.\n\nIf the task is valid, complete it through the standard workflow. If it is abandoned or technically invalid, an authorized supervisor may cancel or reset it using the correct reason code. Recount the source and destination locations before releasing the inventory.",
+    "metadata": {
+      "doc_type": "troubleshooting_guide",
+      "process": "warehouse_execution",
+      "issue_type": "stuck_warehouse_task",
+      "role": [
+        "warehouse_operator",
+        "warehouse_supervisor",
+        "IT_support"
+      ],
+      "severity": "P2",
+      "system": "WMS",
+      "keywords": [
+        "open task",
+        "stuck task",
+        "task cancellation",
+        "inventory lock"
+      ],
+      "owner": "Warehouse Operations",
+      "status": "active",
+      "last_reviewed": "2026-06-28"
+    }
+  },
+  {
+    "id": "INV-009",
+    "title": "Unit-of-measure conversion causes inventory discrepancy",
+    "content": "Problem: Physical and system quantities appear different because inventory was received, stored, picked, or adjusted using different units of measure.\n\nVerify the base unit, alternate unit, pack size, case quantity, pallet quantity, and effective conversion maintained in the material master. Inspect the physical packaging and supplier label rather than assuming the standard pack configuration.\n\nReview recent receipts, picks, repacks, adjustments, and master-data changes. Determine whether the transaction used pieces, boxes, cases, or pallets and whether decimal quantities or rounding were introduced. Do not correct the difference with a quantity adjustment until the conversion is validated.\n\nAfter approval from the material-master owner, correct the conversion or the affected transaction. Recalculate inventory in the base unit and confirm agreement across WMS and ERP. Evaluate other inventory and open orders for the same material.",
+    "metadata": {
+      "doc_type": "playbook",
+      "process": "inventory_control",
+      "issue_type": "unit_of_measure_mismatch",
+      "role": [
+        "inventory_controller",
+        "master_data_analyst",
+        "receiver"
+      ],
+      "severity": "P1",
+      "system": "WMS_ERP",
+      "keywords": [
+        "unit of measure",
+        "conversion factor",
+        "pack size",
+        "quantity discrepancy"
+      ],
+      "owner": "Supply Chain Master Data",
+      "status": "active",
+      "last_reviewed": "2026-07-10"
+    }
+  },
+  {
+    "id": "INV-010",
+    "title": "Inventory remains in receiving or staging location",
+    "content": "Problem: Inventory has been received but remains in a receiving or staging location beyond the expected processing time.\n\nConfirm the receipt number, handling unit, item, lot, expiry, quantity, arrival time, and current task status. Check for pending inspection, missing labels, incomplete receipt confirmation, capacity constraints, failed putaway creation, and unavailable destination bins.\n\nKeep the product in the designated staging area and preserve any required temperature or security controls. Do not create a duplicate receipt or manually place the inventory into a storage bin without a valid WMS movement.\n\nResolve the blocking condition and complete the original putaway task. If the system did not create a task, open a WMS incident and use an approved controlled-movement process. Escalate when staging dwell exceeds the site threshold or product integrity may be affected.",
+    "metadata": {
+      "doc_type": "troubleshooting_guide",
+      "process": "inbound_putaway",
+      "issue_type": "staging_inventory_aging",
+      "role": [
+        "receiver",
+        "warehouse_supervisor",
+        "inventory_controller"
+      ],
+      "severity": "P2",
+      "system": "WMS",
+      "keywords": [
+        "staging inventory",
+        "putaway delay",
+        "receiving",
+        "staging dwell"
+      ],
+      "owner": "Warehouse Inbound Operations",
+      "status": "active",
+      "last_reviewed": "2026-07-05"
+    }
+  },
+  {
+    "id": "INV-011",
+    "title": "Negative inventory appears in WMS or ERP",
+    "content": "Problem: WMS or ERP displays an inventory balance below zero for a material, lot, bin, or storage location.\n\nImmediately stop additional adjustments and movements for the affected inventory. Capture the material, lot, location, quantity, unit of measure, and timestamp. Determine whether shipping or production transactions are continuing to consume the same inventory.\n\nReview backdated postings, duplicate goods issues, reversed receipts, delayed interface messages, unit-of-measure conversions, and movements confirmed out of sequence. Identify the last transaction after which the balance was non-negative. Do not post a positive adjustment solely to remove the negative balance.\n\nCorrect or reverse the invalid transaction after approval, replay validated interface messages in sequence, and perform a physical count. Confirm that WMS, ERP, and the physical inventory agree before removing the hold.",
+    "metadata": {
+      "doc_type": "sop",
+      "process": "inventory_reconciliation",
+      "issue_type": "negative_inventory",
+      "role": [
+        "inventory_controller",
+        "IT_support",
+        "finance"
+      ],
+      "severity": "P1",
+      "system": "WMS_ERP",
+      "keywords": [
+        "negative inventory",
+        "backdated posting",
+        "duplicate goods issue",
+        "transaction sequence"
+      ],
+      "owner": "Supply Chain Systems",
+      "status": "active",
+      "last_reviewed": "2026-07-22"
+    }
+  },
+  {
+    "id": "INV-012",
+    "title": "Damaged inventory is still available for allocation",
+    "content": "Problem: Physically damaged product remains in an available stock status and can still be allocated or picked.\n\nStop movement, segregate the affected handling unit in the designated damage area, and apply a DAMAGED or QUALITY-HOLD status according to site procedure. Record the item, lot, expiry, quantity, damage type, bin, handling unit, and discovery time. Photograph the damage when permitted.\n\nReview whether the damage occurred during receipt, storage, replenishment, picking, or transportation. Check for open picks or allocations and determine whether other units from the same pallet or event may be affected.\n\nQuality or the designated authority must determine disposition. After approval, process repack, return, destruction, or status release through the standard workflow. Confirm that damaged quantity is unavailable in all downstream allocation systems.",
+    "metadata": {
+      "doc_type": "playbook",
+      "process": "inventory_control",
+      "issue_type": "damaged_inventory_available",
+      "role": [
+        "warehouse_operator",
+        "inventory_controller",
+        "quality"
+      ],
+      "severity": "P1",
+      "system": "WMS_QMS_ERP",
+      "keywords": [
+        "damaged inventory",
+        "allocation block",
+        "quality hold",
+        "disposition"
+      ],
+      "owner": "Warehouse Quality",
+      "status": "active",
+      "last_reviewed": "2026-07-25"
+    }
+  },
+  {
+    "id": "INV-013",
+    "title": "Cycle count cannot be completed",
+    "content": "Problem: A cycle count remains open because inventory is moving, the bin is inaccessible, labels are unreadable, or the count repeatedly differs from WMS.\n\nFreeze nonessential activity in the affected bin and confirm all picks, replenishments, transfers, and putaways are completed or paused. The assigned counter must perform a blind count without viewing the expected system quantity.\n\nCount by item, lot, expiry, stock status, handling unit, and unit of measure. Inspect nearby bins, mixed pallets, loose units, and staging locations. If labels are unreadable, place the inventory on identification hold rather than estimating its identity.\n\nA second associate must independently recount unexplained differences. Inventory Control may approve an adjustment only after task history and physical movements have been reviewed. Document the cause and initiate corrective action for recurring discrepancies.",
+    "metadata": {
+      "doc_type": "sop",
+      "process": "cycle_counting",
+      "issue_type": "cycle_count_exception",
+      "role": [
+        "inventory_controller",
+        "warehouse_operator",
+        "warehouse_supervisor"
+      ],
+      "severity": "P2",
+      "system": "WMS",
+      "keywords": [
+        "cycle count",
+        "blind count",
+        "count exception",
+        "inventory adjustment"
+      ],
+      "owner": "Warehouse Inventory Control",
+      "status": "active",
+      "last_reviewed": "2026-06-30"
+    }
+  },
+  {
+    "id": "INV-014",
+    "title": "Recalled inventory remains available or allocated",
+    "content": "Problem: Inventory associated with an active recall remains available, allocated, staged, or included in an outbound shipment.\n\nImmediately stop all movement and shipping for the affected item and lot. Apply the approved RECALL status, physically segregate the inventory, and notify Quality and the warehouse supervisor. Identify all handling units, bins, open tasks, allocations, staged orders, and shipments associated with the recall scope.\n\nDo not release, relabel, destroy, or return recalled product without documented Quality authorization. Compare WMS, ERP, QMS, and transportation records to determine whether any affected inventory has left the facility.\n\nConfirm that allocation blocks are active in every relevant system. Quality controls the final disposition and any customer-impact assessment. Escalate as P0 whenever recalled product may have been shipped or cannot be fully traced.",
+    "metadata": {
+      "doc_type": "playbook",
+      "process": "recall_management",
+      "issue_type": "recalled_inventory_available",
+      "role": [
+        "quality",
+        "inventory_controller",
+        "warehouse_supervisor"
+      ],
+      "severity": "P0",
+      "system": "WMS_QMS_ERP",
+      "keywords": [
+        "recall",
+        "allocation block",
+        "inventory segregation",
+        "traceability"
+      ],
+      "owner": "Warehouse Quality",
+      "status": "active",
+      "last_reviewed": "2026-08-01"
+    }
+  },
+  {
+    "id": "INV-015",
+    "title": "Handling unit contains mixed or unexpected product",
+    "content": "Problem: A pallet, tote, or carton contains a different item, lot, expiry, stock status, or quantity than recorded under its handling-unit ID.\n\nStop all tasks involving the handling unit and move it to a controlled investigation lane. Do not split, merge, relabel, or ship the inventory until its identity and genealogy are confirmed. Record and scan each physical label and inner package.\n\nReview packing, receipt, repack, consolidation, and transfer history. Compare child handling units with the parent record and check whether labels were switched or product was added without system confirmation. Search the source and destination locations for corresponding discrepancies.\n\nInventory Control may rebuild the handling-unit structure only after verification. Quality must approve corrections involving lot, expiry, product identity, or traceability. Assess other handling units processed during the same receiving or packing session.",
+    "metadata": {
+      "doc_type": "troubleshooting_guide",
+      "process": "inventory_control",
+      "issue_type": "handling_unit_content_mismatch",
+      "role": [
+        "warehouse_operator",
+        "inventory_controller",
+        "quality"
+      ],
+      "severity": "P1",
+      "system": "WMS",
+      "keywords": [
+        "mixed pallet",
+        "handling unit mismatch",
+        "product identity",
+        "pallet contents"
+      ],
+      "owner": "Warehouse Inventory Control",
+      "status": "active",
+      "last_reviewed": "2026-07-28"
+    }
+  }
+]

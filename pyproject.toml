@@ -1,0 +1,38 @@
+[project]
+name = "whchatbot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "yadhutamu", email = "yadhu98@tamu.edu" }
+]
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "chromadb>=1.0,<2",
+    "langchain>=1.0,<2",
+    "langchain-chroma>=1.0,<2",
+    "langchain-community>=0.4,<1",
+    "langchain-openai>=1.0,<2",
+    "langchain-text-splitters>=1.0,<2",
+    "langgraph>=1.0,<2",
+    "numpy>=1.26,<3",
+    "openpyxl>=3.1,<4",
+    "pandas>=2.2,<3",
+    "pandasai>=3.0,<4",
+    "pandasai-litellm>=0.0.1",
+    "python-dotenv>=1.0,<2",
+    "rank-bm25>=0.2.2",
+    "streamlit>=1.40,<2",
+]
+
+[project.scripts]
+whchatbot = "whchatbot:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.0,<8",
+]

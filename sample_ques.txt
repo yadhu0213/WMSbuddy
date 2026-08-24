@@ -1,0 +1,12 @@
+What should I do for a P0 spill, and how many P0 error codes are in the tables?
+Need help with shipment loading
+How many SKUs have had more physical quantity than in the system this month ? How to resolve this ?
+How many SKUs have had less physical quantity than in the system this month ? How to resolve this ?
+BIN-BLOCK error what should be done?
+Give me the SKU and quantity details from the latest audit done in each of the warehouse. 
+How to resolve error WMS-LOT-417? Whom should I inform about this?
+When was D-05-09 bin audited and what was the quantity? Sufficient quantity not available how do I pick rest?
+Which SKU goes into LOT-B04? I am getting error WMS-LOT-417. What should I do?
+Which inventory audits have an absolute variance greater than 5 units?
+What should I check when the WMS reports more stock than is physically present?
+How do I handle a handheld scanner that cannot read a barcode?
